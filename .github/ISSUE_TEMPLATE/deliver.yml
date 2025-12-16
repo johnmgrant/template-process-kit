@@ -1,0 +1,49 @@
+name: Deliver
+description: Produce a defined outcome with minimal branching.
+title: ""
+labels: ["deliver"]
+body:
+  - type: textarea
+    id: finish_line
+    attributes:
+      label: Finish Line
+      description: Define success in 1–3 bullet points.
+      placeholder: |
+        - Outcome exists
+        - Verification passes
+        - Result shared/published
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: Concrete steps to reach the Finish Line.
+      placeholder: |
+        - Step 1
+        - Step 2
+        - Step 3
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Guardrails
+      options:
+        - label: I will not expand scope beyond the Finish Line.
+          required: true
+        - label: I will capture new ideas in the Parking Lot instead of acting on them.
+          required: true
+
+  - type: textarea
+    id: parking_lot
+    attributes:
+      label: Parking Lot (capture only)
+      description: Ideas discovered that are explicitly not part of this deliverable.
+      placeholder: |
+        - Idea A
+        - Idea B
+    validations:
+      required: false

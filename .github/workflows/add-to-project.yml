@@ -1,0 +1,54 @@
+name: Add labeled items to Project
+
+on:
+  issues:
+    types: [labeled]
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    if: |
+      (github.event_name == 'issues' && vars.PROJECT_ADD_ISSUE != 'false') ||
+      (github.event_name == 'pull_request' && vars.PROJECT_ADD_PR != 'false')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate config
+        env:
+          PROJECT_ID: ${{ vars.PROJECT_ID }}
+          TOKEN: ${{ secrets.PROJECTS_TOKEN }}
+        run: |
+          if [ -z "$PROJECT_ID" ]; then
+            echo "Missing vars.PROJECT_ID"
+            exit 1
+          fi
+          if [ -z "$TOKEN" ]; then
+            echo "Missing secrets.PROJECTS_TOKEN"
+            exit 1
+          fi
+
+      - name: Add to Project if label matches
+        env:
+          GH_TOKEN: ${{ secrets.PROJECTS_TOKEN }}
+          PROJECT_ID: ${{ vars.PROJECT_ID }}
+          LABEL: ${{ github.event.label.name }}
+          CONTENT_NODE_ID: ${{ github.event.issue.node_id || github.event.pull_request.node_id }}
+        run: |
+          case "$LABEL" in
+            deliver|explore)
+              ;;
+            *)
+              echo "Label '$LABEL' not configured for Project add. Skipping."
+              exit 0
+              ;;
+          esac
+
+          echo "Adding content $CONTENT_NODE_ID to project $PROJECT_ID for label $LABEL"
+
+          gh api graphql -f query='
+            mutation($projectId:ID!, $contentId:ID!) {
+              addProjectV2ItemById(input:{projectId:$projectId, contentId:$contentId}) { item { id } }
+            }' -f projectId="$PROJECT_ID" -f contentId="$CONTENT_NODE_ID"

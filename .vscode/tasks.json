@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Open Parking Lot",
+      "type": "shell",
+      "command": "code -r docs/parking-lot.md",
+      "problemMatcher": []
+    },
+    {
+      "label": "Create Deliver issue (opens browser)",
+      "type": "shell",
+      "command": "./scripts/new-issue.sh deliver",
+      "problemMatcher": []
+    },
+    {
+      "label": "Create Explore issue (opens browser)",
+      "type": "shell",
+      "command": "./scripts/new-issue.sh explore",
+      "problemMatcher": []
+    }
+  ]
+}

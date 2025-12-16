@@ -1,0 +1,70 @@
+name: Explore
+description: Time-boxed investigation that ends with a decision.
+title: ""
+labels: ["explore"]
+body:
+  - type: input
+    id: timebox
+    attributes:
+      label: Timebox
+      description: How long will you explore before deciding?
+      placeholder: "30m / 45m / 60m"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question to Answer
+      description: The single question this exploration must answer.
+      placeholder: "Can we do X without breaking Y?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: decision_rule
+    attributes:
+      label: Decision Rule
+      description: What will determine the decision?
+      placeholder: |
+        Proceed if:
+        - Condition A
+        - Condition B
+
+        Stop if:
+        - Condition C
+    validations:
+      required: true
+
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Deliverable
+      description: What artifact will exist when timebox ends?
+      placeholder: |
+        - Prototype branch OR snippet
+        - Notes / findings
+        - Recommendation: proceed / pause / stop
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Guardrails
+      options:
+        - label: I will stop when the timebox ends and record a decision.
+          required: true
+        - label: I will not refactor/rename/reorganize unrelated things during Explore.
+          required: true
+
+  - type: textarea
+    id: parking_lot
+    attributes:
+      label: Parking Lot (capture only)
+      description: Extra ideas discovered during exploration.
+      placeholder: |
+        - Idea A
+        - Idea B
+    validations:
+      required: false
